@@ -185,14 +185,14 @@
     /* 파스텔 요약 칩 */
     .stats {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
       margin-bottom: 14px;
     }
 
     .stat {
-      border-radius: 16px;
-      padding: 10px 6px;
+      border-radius: 14px;
+      padding: 9px 2px;
       text-align: center;
     }
 
@@ -206,6 +206,11 @@
       color: var(--butter-ink);
     }
 
+    .stat.peach {
+      background: #ffece0;
+      color: #b45309;
+    }
+
     .stat.pink {
       background: var(--cherry-soft);
       color: var(--cherry);
@@ -217,16 +222,18 @@
     }
 
     .stat-num {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 800;
       line-height: 1.15;
     }
 
     .stat-label {
       margin-top: 3px;
-      font-size: 11px;
+      font-size: 9.5px;
       font-weight: 700;
-      opacity: 0.9;
+      letter-spacing: -0.04em;
+      opacity: 0.92;
+      white-space: nowrap;
     }
 
     /* 필수 대가성 문구 (첫 화면 연핑크 박스) */
@@ -615,7 +622,8 @@
 
     function renderStats() {
       const total = ITEMS.length;
-      const homecafe = ITEMS.filter(i => i.category === "홈카페·리빙" || i.category === "베이킹·디저트").length;
+      const homecafe = ITEMS.filter(i => i.category === "홈카페·리빙").length;
+      const baking = ITEMS.filter(i => i.category === "베이킹·디저트").length;
       const choco = ITEMS.filter(i => i.category === "초코템").length;
       const duck = ITEMS.filter(i => i.category === "덕질템").length;
       statsEl.innerHTML = `
@@ -625,7 +633,11 @@
         </div>
         <div class="stat butter">
           <div class="stat-num">${homecafe}</div>
-          <div class="stat-label">홈카페·베이킹</div>
+          <div class="stat-label">홈카페·리빙</div>
+        </div>
+        <div class="stat peach">
+          <div class="stat-num">${baking}</div>
+          <div class="stat-label">베이킹·디저트</div>
         </div>
         <div class="stat pink">
           <div class="stat-num">${choco}</div>
