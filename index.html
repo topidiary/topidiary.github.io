@@ -3,22 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>또먹일기 픽 · 추천템 모음</title>
+  <title>또먹일기 픽 · Topi's Cherry Pick</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #fff8f5;
-      --card: #ffffff;
-      --ink: #2d2320;
-      --muted: #7d6d66;
-      --accent: #f07b8f;
-      --accent-soft: #ffe8ec;
-      --border: #f2e1dc;
-      --notice-bg: #fff2e8;
-      --notice-ink: #8a5128;
-      --shadow: 0 8px 24px rgba(130, 88, 76, 0.08);
+      --bg-cream: #fff4df;
+      --bg-dot: #f1dcc0;
+      --card: #fffdf9;
+      --ink: #473222;
+      --muted: #8a6d56;
+      --cherry: #d1283c;
+      --cherry-dark: #b31e30;
+      --cherry-soft: #ffeaee;
+      --sage: #5c9149;
+      --sage-soft: #e6f2e1;
+      --butter-ink: #8f6814;
+      --butter-soft: #fff2c9;
+      --stitch: #e3c8ab;
+      --shadow: 0 10px 26px rgba(125, 86, 52, 0.11);
+      --shadow-sm: 0 5px 14px rgba(125, 86, 52, 0.08);
     }
 
     * {
@@ -29,152 +34,265 @@
     body {
       margin: 0;
       font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
-      background:
-        radial-gradient(circle at top left, #ffeef1 0%, transparent 42%),
-        radial-gradient(circle at top right, #fff1df 0%, transparent 38%),
-        var(--bg);
       color: var(--ink);
       min-height: 100vh;
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(var(--bg-dot) 2px, transparent 2px),
+        radial-gradient(circle at top center, #fff9ee 0%, transparent 55%);
+      background-size: 26px 26px, 100% 100%;
+      background-position: 0 0, 0 0;
     }
 
     .wrap {
       width: 100%;
       max-width: 480px;
       margin: 0 auto;
-      padding: 20px 16px 48px;
+      padding: 26px 16px 52px;
     }
 
-    /* 필수 대가성 문구 배너 (맨 위 고정) */
-    .disclosure {
-      background: var(--notice-bg);
-      color: var(--notice-ink);
-      border: 1px solid #f4dac6;
-      border-radius: 14px;
-      padding: 10px 12px;
-      font-size: 12px;
-      line-height: 1.5;
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    .profile {
-      text-align: center;
+    /* 상단 메인 카드 (점선 스티치 + 마스킹 테이프 + 토피 스티커) */
+    .hero-card {
+      position: relative;
+      background: var(--card);
+      border: 2px dashed var(--stitch);
+      border-radius: 28px;
+      padding: 28px 20px 20px;
+      box-shadow: var(--shadow);
+      margin-top: 14px;
       margin-bottom: 18px;
     }
 
-    .avatar {
-      width: 80px;
-      height: 80px;
-      margin: 0 auto 12px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #ffd1da, #ffe5b8);
-      display: grid;
-      place-items: center;
-      font-size: 36px;
-      box-shadow: var(--shadow);
-      border: 3px solid #fff;
-    }
-
-    .name {
-      margin: 0;
-      font-size: 21px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .bio {
-      margin: 6px 0 14px;
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    .socials {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .social-btn {
-      text-decoration: none;
-      color: var(--ink);
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-      box-shadow: 0 2px 8px rgba(130, 88, 76, 0.05);
-      transition: transform 0.12s ease, background 0.12s ease;
-    }
-
-    .social-btn:hover {
-      transform: translateY(-1px);
-      background: var(--accent-soft);
-      border-color: #f6c0ca;
-    }
-
-    /* 검색 & 카테고리 */
-    .search-box {
-      position: relative;
-      margin: 18px 0 12px;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 12px 14px 12px 38px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      font-size: 14px;
-      color: var(--ink);
-      outline: none;
-      box-shadow: 0 4px 14px rgba(130, 88, 76, 0.04);
-    }
-
-    .search-box input:focus {
-      border-color: var(--accent);
-    }
-
-    .search-icon {
+    /* 핑크 스트라이프 마스킹 테이프 */
+    .tape {
       position: absolute;
-      left: 13px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 15px;
-      opacity: 0.55;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.6deg);
+      width: 148px;
+      height: 24px;
+      border-radius: 3px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #f8c6cf,
+        #f8c6cf 9px,
+        #fbe4e8 9px,
+        #fbe4e8 18px
+      );
+      opacity: 0.92;
+      box-shadow: 0 2px 6px rgba(130, 82, 72, 0.14);
       pointer-events: none;
     }
 
-    .tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 2px 2px 10px;
-      scrollbar-width: none;
+    /* 우측 상단 토피 캐릭터 스티커 */
+    .mascot {
+      position: absolute;
+      top: -26px;
+      right: -6px;
+      width: 82px;
+      height: 82px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #f5b6be;
+      border: 4px solid #fff;
+      box-shadow: 0 8px 18px rgba(125, 86, 52, 0.2);
+      transform: rotate(7deg);
     }
 
-    .tabs::-webkit-scrollbar {
-      display: none;
+    .mascot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 48%;
+      display: block;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--sage);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+      padding-right: 68px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      padding-right: 66px;
+    }
+
+    .hero-sub {
+      margin: 7px 0 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.48;
+      padding-right: 14px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      background: var(--cherry);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(209, 40, 60, 0.26);
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--cherry-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      background: #fff6f7;
+      color: var(--ink);
+      border: 1px solid #f0cfd5;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 11px;
+      border-radius: 999px;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+
+    .btn-ghost:hover {
+      background: var(--cherry-soft);
+      transform: translateY(-1px);
+    }
+
+    /* 파스텔 요약 칩 */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat {
+      border-radius: 18px;
+      padding: 11px 8px;
+      text-align: center;
+    }
+
+    .stat.sage {
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .stat.butter {
+      background: var(--butter-soft);
+      color: var(--butter-ink);
+    }
+
+    .stat.pink {
+      background: var(--cherry-soft);
+      color: var(--cherry);
+    }
+
+    .stat-num {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      margin-top: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    /* 필수 대가성 문구 (첫 화면 연핑크 박스) */
+    .disclosure {
+      background: var(--cherry-soft);
+      color: #6b3b3d;
+      border-radius: 16px;
+      padding: 11px 13px;
+      font-size: 12px;
+      line-height: 1.5;
+      font-weight: 500;
+    }
+
+    /* 카테고리 탭 (알약 모양) */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
     }
 
     .tab {
-      flex: 0 0 auto;
-      border: 1px solid var(--border);
+      border: 1.5px solid #edd9c2;
       background: var(--card);
       color: var(--muted);
       padding: 7px 13px;
       border-radius: 999px;
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
+      box-shadow: 0 2px 6px rgba(125, 86, 52, 0.05);
+      transition: all 0.14s ease;
     }
 
     .tab.active {
-      background: var(--accent);
+      background: var(--cherry);
+      border-color: var(--cherry);
       color: #fff;
-      border-color: var(--accent);
+      box-shadow: 0 4px 10px rgba(209, 40, 60, 0.24);
+    }
+
+    /* 검색창 */
+    .search-box {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 14px 11px 38px;
+      border-radius: 999px;
+      border: 1.5px solid #edd9c2;
+      background: var(--card);
+      font-size: 13.5px;
+      color: var(--ink);
+      outline: none;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-box input:focus {
+      border-color: var(--cherry);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      opacity: 0.6;
+      pointer-events: none;
     }
 
     /* 상품 리스트 */
@@ -182,7 +300,6 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      margin-top: 6px;
     }
 
     .item {
@@ -190,35 +307,36 @@
       align-items: center;
       gap: 12px;
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 12px;
+      border: 2px dashed #ead2b7;
+      border-radius: 22px;
+      padding: 13px;
       text-decoration: none;
       color: inherit;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
       transition: transform 0.14s ease, border-color 0.14s ease;
     }
 
     .item:hover {
       transform: translateY(-2px);
-      border-color: #f4b7c2;
+      border-color: #e48c98;
     }
 
     .item.disabled {
       cursor: default;
-      opacity: 0.9;
+      opacity: 0.88;
     }
 
     .item.disabled:hover {
       transform: none;
-      border-color: var(--border);
+      border-color: #ead2b7;
     }
 
     .thumb {
       width: 68px;
       height: 68px;
-      border-radius: 14px;
-      background: #fff3f5;
+      border-radius: 16px;
+      background: #fff2e8;
+      border: 1px solid #f2dfd0;
       flex: 0 0 68px;
       overflow: hidden;
       display: grid;
@@ -242,22 +360,27 @@
       display: flex;
       flex-wrap: wrap;
       gap: 5px;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .badge {
       display: inline-block;
       font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 7px;
+      font-weight: 800;
+      padding: 2px 8px;
       border-radius: 999px;
-      background: var(--accent-soft);
-      color: #c94c64;
+      background: var(--sage-soft);
+      color: var(--sage);
     }
 
     .badge.rocket {
-      background: #e6f2ff;
+      background: #e5f1ff;
       color: #1665c0;
+    }
+
+    .badge.coupang {
+      background: var(--cherry-soft);
+      color: var(--cherry);
     }
 
     .badge.naver {
@@ -266,14 +389,15 @@
     }
 
     .badge.pending {
-      background: #f2ece9;
-      color: #7d6d66;
+      background: #f3eae2;
+      color: var(--muted);
     }
 
     .title {
       font-size: 14.5px;
-      font-weight: 700;
+      font-weight: 800;
       line-height: 1.35;
+      color: var(--ink);
       margin-bottom: 3px;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -290,84 +414,95 @@
       text-overflow: ellipsis;
     }
 
-    .meta {
-      margin-top: 4px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #d9556e;
+    .price-row {
+      margin-top: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
     }
 
-    .arrow {
-      font-size: 18px;
-      color: #d5c1ba;
-      padding-left: 2px;
-      flex: 0 0 auto;
+    .price {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--cherry);
+    }
+
+    .go-chip {
+      font-size: 11px;
+      font-weight: 800;
+      color: #fff;
+      background: var(--cherry);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
     .empty {
       text-align: center;
-      padding: 36px 16px;
+      padding: 34px 16px;
       color: var(--muted);
       font-size: 13.5px;
-      background: rgba(255,255,255,0.65);
-      border-radius: 16px;
-      border: 1px dashed var(--border);
+      font-weight: 600;
+      background: rgba(255, 253, 249, 0.85);
+      border-radius: 22px;
+      border: 2px dashed #ead2b7;
     }
 
     footer {
-      margin-top: 28px;
+      margin-top: 26px;
       text-align: center;
       font-size: 11.5px;
-      color: #9e8f88;
-      line-height: 1.6;
+      color: #9e826b;
+      line-height: 1.65;
     }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <!-- 공정위·쿠팡파트너스 필수 대가성 문구 (가장 위에 항상 표시) -->
-    <div class="disclosure">
-      이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로,<br />
-      이에 따른 일정액의 수수료를 제공받습니다.
-    </div>
+    <section class="hero-card">
+      <div class="tape" aria-hidden="true"></div>
+      <div class="mascot">
+        <img src="topi-character.jpg" alt="체리 모자를 쓴 토피 캐릭터" />
+      </div>
 
-    <header class="profile">
-      <div class="avatar" aria-hidden="true">☕</div>
-      <h1 class="name">또먹일기 픽</h1>
-      <p class="bio">맛집·베이킹·홈카페, 그리고 14살 초코의<br />취향 가득 추천템을 한곳에 모아뒀어요 🤍</p>
-      <nav class="socials" aria-label="채널 바로가기">
-        <a class="social-btn" href="https://m.blog.naver.com/topichoi" target="_blank" rel="noopener noreferrer">또먹일기 블로그</a>
-        <a class="social-btn" href="https://www.instagram.com/topi.diary" target="_blank" rel="noopener noreferrer">@topi.diary</a>
-        <a class="social-btn" href="https://www.instagram.com/cho_co.diary" target="_blank" rel="noopener noreferrer">@cho_co.diary</a>
-      </nav>
-    </header>
+      <div class="eyebrow">TOPI'S CHERRY PICK</div>
+      <h1 class="hero-title">또먹일기 픽 🍒</h1>
+      <p class="hero-sub">맛집·베이킹·홈카페, 그리고 14살 초코의<br />취향 가득 추천템을 한곳에 모아뒀어요</p>
+
+      <div class="cta-row">
+        <a class="btn-primary" href="https://m.blog.naver.com/topichoi" target="_blank" rel="noopener noreferrer">또먹일기 블로그 ↗</a>
+        <a class="btn-ghost" href="https://www.instagram.com/topi.diary" target="_blank" rel="noopener noreferrer">@topi.diary</a>
+        <a class="btn-ghost" href="https://www.instagram.com/cho_co.diary" target="_blank" rel="noopener noreferrer">@cho_co.diary</a>
+      </div>
+
+      <div class="stats" id="stats"></div>
+
+      <div class="disclosure">
+        이 페이지의 쿠팡 링크는 <strong>쿠팡 파트너스 활동의 일환</strong>으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·할인은 방문 시점에 따라 달라질 수 있어요.
+      </div>
+    </section>
+
+    <div class="tabs" id="tabs" role="tablist" aria-label="카테고리 필터"></div>
 
     <div class="search-box">
       <span class="search-icon" aria-hidden="true">🔎</span>
-      <input id="searchInput" type="search" placeholder="상품명이나 키워드로 찾기 (예: 전기포트, 초코)" aria-label="상품 검색" />
+      <input id="searchInput" type="search" placeholder="추천템 검색하기 (예: 전기포트, 초코)" aria-label="상품 검색" />
     </div>
 
-    <div class="tabs" id="tabs" role="tablist" aria-label="카테고리 필터"></div>
     <section class="list" id="itemList" aria-live="polite"></section>
 
     <footer>
-      가격·할인·품절 여부는 방문 시점에 따라 달라질 수 있습니다.<br />
-      © 또먹일기 · topichoi
+      TOPI'S CHERRY PICK · 또먹일기<br />
+      © topichoi · @topi.diary
     </footer>
   </main>
 
   <script>
     /* =====================================================================
        상품 추가/수정은 아래 ITEMS 배열만 편집하면 됩니다!
-       - id: 겹치지 않는 짧은 영어/숫자
        - category: "홈카페·리빙" | "베이킹·디저트" | "초코템" | "일상·기타"
-       - title: 상품 이름
-       - note: 짧은 한 줄 코멘트 (직접 쓴/선물받은 느낌)
-       - price: 표시할 가격 문구 (선택, 예: "109,900원")
-       - tag: "쿠팡" | "로켓배송" | "네이버" 중 선택
-       - image: 이미지 주소 (비우면 emoji가 표시됩니다)
-       - emoji: 이미지 없을 때 보여줄 이모지
-       - url: 쿠팡파트너스 / 쇼핑 커넥트 단축 링크 (비우면 "링크 준비중" 표시)
+       - tag: "로켓배송" | "쿠팡" | "네이버"
        ===================================================================== */
     const ITEMS = [
       {
@@ -387,6 +522,7 @@
     let activeCategory = "전체";
     let query = "";
 
+    const statsEl = document.getElementById("stats");
     const tabsEl = document.getElementById("tabs");
     const listEl = document.getElementById("itemList");
     const searchEl = document.getElementById("searchInput");
@@ -394,7 +530,7 @@
     function badgeClass(tag) {
       if (tag === "로켓배송") return "badge rocket";
       if (tag === "네이버") return "badge naver";
-      return "badge";
+      return "badge coupang";
     }
 
     function escapeHtml(str) {
@@ -406,10 +542,34 @@
         .replace(/'/g, "&#39;");
     }
 
+    function renderStats() {
+      const total = ITEMS.length;
+      const homecafe = ITEMS.filter(i => i.category === "홈카페·리빙" || i.category === "베이킹·디저트").length;
+      const choco = ITEMS.filter(i => i.category === "초코템").length;
+      statsEl.innerHTML = `
+        <div class="stat sage">
+          <div class="stat-num">${total}</div>
+          <div class="stat-label">전체 추천템</div>
+        </div>
+        <div class="stat butter">
+          <div class="stat-num">${homecafe}</div>
+          <div class="stat-label">홈카페·베이킹</div>
+        </div>
+        <div class="stat pink">
+          <div class="stat-num">${choco}</div>
+          <div class="stat-label">초코템</div>
+        </div>
+      `;
+    }
+
     function renderTabs() {
       tabsEl.innerHTML = CATEGORIES.map(cat => {
+        const count = cat === "전체"
+          ? ITEMS.length
+          : ITEMS.filter(i => i.category === cat).length;
         const active = cat === activeCategory ? "active" : "";
-        return `<button class="tab ${active}" type="button" role="tab" aria-selected="${cat === activeCategory}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`;
+        const label = count > 0 && cat !== "전체" ? `${cat} (${count})` : cat;
+        return `<button class="tab ${active}" type="button" role="tab" aria-selected="${cat === activeCategory}" data-cat="${escapeHtml(cat)}">${escapeHtml(label)}</button>`;
       }).join("");
 
       tabsEl.querySelectorAll(".tab").forEach(btn => {
@@ -431,7 +591,7 @@
       });
 
       if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="empty">아직 등록된 상품이 없어요.<br />조금만 기다려 주세요!</div>`;
+        listEl.innerHTML = `<div class="empty">아직 이 카테고리에 추천템이 없어요 🍒<br />곧 채워 넣을게요!</div>`;
         return;
       }
 
@@ -441,7 +601,7 @@
         const tagCls = hasUrl ? badgeClass(tagName) : "badge pending";
         const thumb = item.image
           ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" />`
-          : escapeHtml(item.emoji || "🎁");
+          : escapeHtml(item.emoji || "🍒");
 
         const inner = `
           <div class="thumb">${thumb}</div>
@@ -452,9 +612,11 @@
             </div>
             <div class="title">${escapeHtml(item.title)}</div>
             ${item.note ? `<div class="note">${escapeHtml(item.note)}</div>` : ""}
-            ${item.price ? `<div class="meta">${escapeHtml(item.price)}</div>` : ""}
+            <div class="price-row">
+              <span class="price">${escapeHtml(item.price || "")}</span>
+              ${hasUrl ? `<span class="go-chip">보러가기 ↗</span>` : ""}
+            </div>
           </div>
-          <div class="arrow" aria-hidden="true">${hasUrl ? "›" : ""}</div>
         `;
 
         if (hasUrl) {
@@ -469,6 +631,7 @@
       renderList();
     });
 
+    renderStats();
     renderTabs();
     renderList();
   </script>
