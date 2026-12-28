@@ -185,14 +185,14 @@
     /* 파스텔 요약 칩 */
     .stats {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
       margin-bottom: 14px;
     }
 
     .stat {
-      border-radius: 18px;
-      padding: 11px 8px;
+      border-radius: 16px;
+      padding: 10px 6px;
       text-align: center;
     }
 
@@ -209,6 +209,11 @@
     .stat.pink {
       background: var(--cherry-soft);
       color: var(--cherry);
+    }
+
+    .stat.plum {
+      background: #f3e8ff;
+      color: #7c3aed;
     }
 
     .stat-num {
@@ -540,7 +545,7 @@
       }
     ];
 
-    const CATEGORIES = ["전체", "홈카페·리빙", "베이킹·디저트", "초코템", "일상·기타"];
+    const CATEGORIES = ["전체", "홈카페·리빙", "베이킹·디저트", "초코템", "덕질템", "일상·기타"];
     let activeCategory = "전체";
     let query = "";
 
@@ -568,10 +573,11 @@
       const total = ITEMS.length;
       const homecafe = ITEMS.filter(i => i.category === "홈카페·리빙" || i.category === "베이킹·디저트").length;
       const choco = ITEMS.filter(i => i.category === "초코템").length;
+      const duck = ITEMS.filter(i => i.category === "덕질템").length;
       statsEl.innerHTML = `
         <div class="stat sage">
           <div class="stat-num">${total}</div>
-          <div class="stat-label">전체 추천템</div>
+          <div class="stat-label">전체</div>
         </div>
         <div class="stat butter">
           <div class="stat-num">${homecafe}</div>
@@ -580,6 +586,10 @@
         <div class="stat pink">
           <div class="stat-num">${choco}</div>
           <div class="stat-label">초코템</div>
+        </div>
+        <div class="stat plum">
+          <div class="stat-num">${duck}</div>
+          <div class="stat-label">덕질템</div>
         </div>
       `;
     }
